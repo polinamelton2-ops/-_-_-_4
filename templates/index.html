@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Главная страница{% endblock %}
+
+{% block content %}
+
+<h2>Последние публикации</h2>
+
+<form action="/search" method="get" class="search-form">
+    <input type="text" name="s" placeholder="Поиск публикаций">
+    <button type="submit">Найти</button>
+</form>
+
+<h3>Добавить публикацию</h3>
+
+<form action="/posts/create" method="post" class="post-form">
+    <input type="text" name="title" placeholder="Название публикации" required>
+    <textarea name="content" placeholder="Текст публикации" required></textarea>
+    <input type="text" name="author" placeholder="Ваше имя" required>
+    <button type="submit">Опубликовать</button>
+</form>
+
+<div class="posts">
+    {% for post in posts %}
+    <article class="post-card">
+        <h3>
+            <a href="/posts/{{ post.id }}">{{ post.title }}</a>
+        </h3>
+        <p>{{ post.content[:150] }}...</p>
+        <p>Автор: <a href="/users/{{ post.author }}">{{ post.author }}</a></p>
+        <p>Просмотры: {{ post.views }} | Лайки: {{ post.likes }}</p>
+    </article>
+    {% else %}
+    <p>Публикаций пока нет.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

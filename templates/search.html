@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Поиск публикаций{% endblock %}
+
+{% block content %}
+
+<h2>Поиск публикаций</h2>
+
+<form action="/search" method="get" class="search-form">
+    <input
+        type="text"
+        name="s"
+        placeholder="Введите название или текст публикации"
+        value="{{ query }}"
+        required
+    >
+    <button type="submit">Найти</button>
+</form>
+
+{% if query %}
+    <h3>Результаты поиска: {{ query }}</h3>
+
+    {% for post in posts %}
+        <article class="post-card">
+            <h3>
+                <a href="/posts/{{ post.id }}">{{ post.title }}</a>
+            </h3>
+
+            <p>{{ post.content[:150] }}...</p>
+            <p>Автор: {{ post.author }}</p>
+        </article>
+    {% else %}
+        <p>По вашему запросу ничего не найдено.</p>
+    {% endfor %}
+{% endif %}
+
+<a href="/">Вернуться на главную</a>
+
+{% endblock %}

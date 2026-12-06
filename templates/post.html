@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+
+<article class="post-card">
+    <h2>{{ post.title }}</h2>
+
+    <p>{{ post.content }}</p>
+
+    <p>
+        Автор:
+        <a href="/users/{{ post.author }}">{{ post.author }}</a>
+    </p>
+
+    <p>Просмотры: {{ post.views }}</p>
+    <p>Лайки: {{ post.likes }}</p>
+
+    <form action="/posts/{{ post.id }}/delete" method="post">
+    <button type="submit">Удалить публикацию</button>
+</form>
+</article>
+
+<h3>Комментарии</h3>
+
+{% for comment in comments %}
+<div class="comment">
+    <p>{{ comment.content }}</p>
+    <small>Автор: {{ comment.author }}</small>
+</div>
+{% else %}
+<p>Комментариев пока нет.</p>
+{% endfor %}
+
+<h3>Добавить комментарий</h3>
+
+<form action="/posts/{{ post.id }}/comment" method="post">
+    <input type="text" name="author" placeholder="Ваше имя" required>
+    <textarea name="content" placeholder="Ваш комментарий" required></textarea>
+    <button type="submit">Отправить</button>
+</form>
+
+<a href="/">Вернуться на главную</a>
+
+{% endblock %}

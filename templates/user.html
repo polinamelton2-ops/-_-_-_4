@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Публикации автора{% endblock %}
+
+{% block content %}
+
+<h2>Все публикации пользователя {{ username }}</h2>
+
+{% if posts %}
+    {% for post in posts %}
+        <article class="post-card">
+            <h3>{{ post.title }}</h3>
+
+            <p>{{ post.content[:50] }}{% if post.content|length > 50 %}...{% endif %}</p>
+
+            <p>Просмотры: {{ post.views }}</p>
+            <p>Лайки: {{ post.likes }}</p>
+
+            <a href="/posts/{{ post.id }}">Подробнее</a>
+        </article>
+    {% endfor %}
+{% else %}
+    <p>У этого пользователя пока нет публикаций.</p>
+{% endif %}
+
+<a href="/">Вернуться на главную</a>
+
+{% endblock %}

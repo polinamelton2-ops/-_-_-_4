@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Случайная цитата{% endblock %}
+
+{% block content %}
+
+<h2>Случайная цитата</h2>
+
+<blockquote>
+    {{ quote }}
+</blockquote>
+
+<p>Автор: {{ author }}</p>
+
+<a href="/">Вернуться на главную</a>
+
+{% endblock %}
